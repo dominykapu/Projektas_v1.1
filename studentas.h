@@ -30,8 +30,6 @@ public:
     friend std::istream& operator>>(std::istream& is, Studentas& s);
     friend std::ostream& operator<<(std::ostream& os, const Studentas& s);
 
-    std::istream& readStudent(std::istream& is);
-
     //geteriai
     inline string Vardas() const {return var;}
     inline string Pavarde() const {return pav;}
