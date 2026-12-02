@@ -19,8 +19,16 @@ public:
     Studentas() : egz(0) {}
     Studentas(std::istream& is);
     Studentas(const Studentas& other);
+
+    //kopijavimo priskyrimo operatorius
+    Studentas& operator=(const Studentas& other);
+
     //destruktorius
-    ~Studentas(){}
+    ~Studentas();
+
+    //ivesties ir isvesties operatoriai
+    friend std::istream& operator>>(std::istream& is, Studentas& s);
+    friend std::ostream& operator<<(std::ostream& os, const Studentas& s);
 
     std::istream& readStudent(std::istream& is);
 
