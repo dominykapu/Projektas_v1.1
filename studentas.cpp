@@ -1,9 +1,11 @@
 #include "studentas.h"
 #include <algorithm>
 #include <numeric>
+#include <sstream>
+#include <string>
 
 Studentas::Studentas(std::istream& is) : egz(0) {
-    readStudent(is);
+    is>>*this;
 }
 //kopijavimo konstruktorius
 Studentas::Studentas(const Studentas& other){
@@ -25,19 +27,34 @@ Studentas& Studentas::operator=(const Studentas& other){
 //destruktorius
 Studentas::~Studentas(){}
 
-std::istream& Studentas::readStudent(std::istream& is){
-        is>>var>>pav;
-        paz.clear();
-        int p;
-        while (is>>p){
-            paz.push_back(p);
-        }
-        if (!paz.empty()){
-            egz=paz.back();
-            paz.pop_back();
-        }
-        is.clear();
+//Ivesties operatorius
+std::istream& operator>>(std::istream& is, Studentas& s){
+    string eilute;
+    if (!getline(is>>std::ws, eilute)){
         return is;
+    }
+    std::stringstream ss(eilute);
+    ss>>s.var>>s.pav;
+    s.paz.clear();
+
+    int p;
+    while (ss>>p){
+        s.paz.push_back(p);
+    }
+    if (!s.paz.empty()){
+        s.egz=s.paz.back();
+        s.paz.pop_back();
+    }
+    return is;
+}
+//Isvesties operatorius
+std::ostream& operator<<(std::ostream& os, const Studentas& s){
+    os<<s.var<<" "<<s.pav;
+    for(int p : s.paz){
+        os<<" "<<p;
+    }
+    os<<" "<<s.egz;
+    return os;
 }
 
 double Studentas::skaiciuotiVid() const{
