@@ -5,12 +5,26 @@
 Studentas::Studentas(std::istream& is) : egz(0) {
     readStudent(is);
 }
+//kopijavimo konstruktorius
 Studentas::Studentas(const Studentas& other){
         var=other.var;
         pav=other.pav;
         paz=other.paz;
         egz=other.egz;
     }
+//kopijavimo priskyrimo operatorius
+Studentas& Studentas::operator=(const Studentas& other){
+    if (this!=&other){
+        var=other.var;
+        pav=other.pav;
+        paz=other.paz;
+        egz=other.egz;
+    }
+    return *this;
+}
+//destruktorius
+Studentas::~Studentas(){}
+
 std::istream& Studentas::readStudent(std::istream& is){
         is>>var>>pav;
         paz.clear();
