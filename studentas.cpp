@@ -4,21 +4,16 @@
 #include <sstream>
 #include <string>
 
-Studentas::Studentas(std::istream& is) : egz(0) {
+Studentas::Studentas(std::istream& is) : Zmogus(), egz(0) {
     is>>*this;
 }
 //kopijavimo konstruktorius
-Studentas::Studentas(const Studentas& other){
-        var=other.var;
-        pav=other.pav;
-        paz=other.paz;
-        egz=other.egz;
-    }
+Studentas::Studentas(const Studentas& other) : Zmogus(other), paz(other.paz), egz(other.egz) {}
+
 //kopijavimo priskyrimo operatorius
 Studentas& Studentas::operator=(const Studentas& other){
     if (this!=&other){
-        var=other.var;
-        pav=other.pav;
+        Zmogus::operator=(other);
         paz=other.paz;
         egz=other.egz;
     }
