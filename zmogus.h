@@ -11,7 +11,7 @@ protected:
 
 public:
     //konstruktorius
-    Zmogus()
+    Zmogus() {}
     //destruktorius
     virtual ~Zmogus() {}
 
