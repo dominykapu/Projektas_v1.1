@@ -284,3 +284,19 @@ Abu operatoriai veikia su bet kokiu srautu (`cin`/`cout`, failas, `stringstream`
 3. **Į failą (generavimas)** – meniu punktas „5“ (sukuriamas `studentaiX.txt` testavimui, kur X – įrašų skaičius).
 
 `operator<<` realizuotas kitiems klasės naudotojams (`cout << A;`, `out << A;`), programoje tiesiogiai nenaudojamas.
+
+## v1.5:
+
+- Sukurta abstrakti bazinė klasė `Zmogus`, o `Studentas` yra jos išvestinė (`derived`) klasė.
+### Klasių struktūra
+
+| Klasė | Ką turi |
+|---|---|
+| `Zmogus` (bazinė) | `var`, `pav` (`protected`), `Vardas()`, `Pavarde()`, `setVardas()`, `setPavarde()`, virtualus destruktorius, virtualus metodas `skaiciuotiVid() const = 0` |
+| `Studentas : public Zmogus` (išvestinė) | `paz`, `egz`, `skaiciuotiVid()` (`override`), `skaiciuotiMed()`, Rule of three, operatoriai `>>` ir `<<` |
+
+### Abstrakti klasė `Zmogus`
+
+<img width="342" height="20" alt="image" src="https://github.com/user-attachments/assets/4f26d3ff-3480-4691-a34c-5c41fcdeacd5" />
+
+`Zmogus` yra abstrakti, nes turi virtualų metodą `skaiciuotiVid() const = 0`. Todėl `Zmogus` tipo objekto sukurti negalima, o galima kurti tik objektus iš jos išvestinių klasių (`Studentas`).
