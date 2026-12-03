@@ -256,3 +256,31 @@ Testuota su `std::vector`, 3 skirstymo strategija (3 testų vidurkis, sekundėmi
 - **Class vs Struct:** Class versija veikia taip pat greitai.
 - **Optimizavimo flag'ai:** Flag'ai programos greičiui beveik neturi įtakos.
 - **Failo dydis:** Class versija su -O3 sugeneruoja net 4 kartus mažesnį .exe failą (2,5 MB prieš 10 MB).
+
+## v1.2:
+
+- Realizuota "Rule of Three" ir įvesties/išvesties operatoriai `Studentas` klasėje.
+
+| Metodas | Ką daro |
+|---|---|
+| Kopijavimo konstruktorius `Studentas(const Studentas&)` | Sukuria naują objektą kaip esamo kopiją (`Studentas B(A);`, `push_back(A)`, `galvociai = grupe`). |
+| Kopijavimo priskyrimo operatorius `operator=` | Nukopijuoja duomenis į jau egzistuojantį objektą (`C = A;`). Tikrina `this != &other` ir grąžina `*this`. |
+| Destruktorius `~Studentas()` | Kviečiamas sunaikinant objektą (išėjus iš bloko, `erase`, `clear`, baigiant programą). Tuščias, nes nėra ką atlaisvinti rankiniu būdu. |
+
+<img width="346" height="229" alt="image" src="https://github.com/user-attachments/assets/72704b51-0f91-4644-a340-f5e067753c46" />
+
+### Įvesties ir išvesties operatoriai
+
+Abu operatoriai veikia su bet kokiu srautu (`cin`/`cout`, failas, `stringstream`) ir naudoja tą patį formatą: `Vardas Pavarde ND1 ... NDn Egz` (paskutinis skaičius yra egzaminas).
+
+**Duomenų įvestis:**
+1. **Rankiniu būdu** – meniu punktas „1“ (vardas, pavardė, pažymiai, egzaminas).
+2. **Automatiškai** – meniu punktas „2“ (generuojami atsitiktiniai pažymiai).
+3. **Iš failo** – meniu punktas „3“, naudojamas `operator>>` (per konstruktorių `Studentas(std::istream&)`).
+
+**Duomenų išvestis:**
+1. **Į ekraną** – meniu punktas „4“ (lentelė su galutiniais balais).
+2. **Į failą** – meniu punktas „6“ (sukuriami `vargsiukai_vector.txt` ir `galvociai_vector.txt`).
+3. **Į failą (generavimas)** – meniu punktas „5“ (sukuriamas `studentaiX.txt` testavimui, kur X – įrašų skaičius).
+
+`operator<<` realizuotas kitiems klasės naudotojams (`cout << A;`, `out << A;`), programoje tiesiogiai nenaudojamas.
