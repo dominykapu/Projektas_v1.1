@@ -1,6 +1,6 @@
 /**
  *@file zmogus.h
- *@brief Abstrakti bazinė klasė Zmogus.
+ *@brief Abstrakti bazine klase Zmogus.
  */
 
 #ifndef ZMOGUS_H_INCLUDED
@@ -11,31 +11,31 @@ using std::string;
 
 /**
  * @class Zmogus
- * @brief Abstrakti klasė, sauganti vardą ir pavardę. Jos objekto sukurti negalima.
+ * @brief Abstrakti klase, sauganti varda ir pavarde. Jos objekto sukurti negalima.
  */
 class Zmogus{
 protected:
     string var; ///< Vardas
-    string pav; ///< Pavardė
+    string pav; ///< Pavarde
 
 public:
     /// Konstruktorius
     Zmogus() {}
-    /// Virtualus destruktorius: išvalo vardą ir pavardę
+    /// Virtualus destruktorius: isvalo varda ir pavarde
     virtual ~Zmogus() {
         var.clear();
         pav.clear();
     }
-    /// Galutinis balas pagal vidurkį (realizuoja išvestinė klasė)
+    /// Galutinis balas pagal vidurki (realizuoja isvestinë klase)
     virtual double skaiciuotiVid() const=0;
 
-    /// Grąžina vardą
+    /// Grazina varda
     string Vardas() const {return var;}
-    /// Grąžina pavardę
+    /// Grazina pavarde
     string Pavarde() const{return pav;}
-    /// Nustato vardą
+    /// Nustato varda
     void setVardas(string v) {var=v;}
-    /// Nustato pavardę
+    /// Nustato pavarde
     void setPavarde (string p) {pav=p;}
 };
 
