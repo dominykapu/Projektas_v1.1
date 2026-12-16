@@ -1,3 +1,7 @@
+/**
+ *@file studentas.h
+ *@brief Klasė Studentas, paveldinti Zmogus.
+ */
 #ifndef STUDENTAS_H_INCLUDED
 #define STUDENTAS_H_INCLUDED
 #include <string>
@@ -9,32 +13,37 @@
 using std::string;
 using std::vector;
 
+/**
+ *@class Studentas
+ *@brief Studento duomenys: semestro pažymiai ir egzaminas.
+ */
 class Studentas : public Zmogus{
 private:
-    vector<int> paz;
-    int egz;
+    vector<int> paz; ///< Semestro pažymiai
+    int egz; ///< Egzamino pažymys
 
 public:
-    //konstruktoriai
+    /// Konstruktoriai
     Studentas() : Zmogus(), egz(0) {}
     Studentas(std::istream& is);
+    /// Kopijavimo konstruktorius
     Studentas(const Studentas& other);
 
-    //kopijavimo priskyrimo operatorius
+    /// Kopijavimo priskyrimo operatorius
     Studentas& operator=(const Studentas& other);
 
-    //destruktorius
+    /// Destruktorius
     ~Studentas() override;
 
-    //ivesties ir isvesties operatoriai
+    /// Įvesties ir išvesties operatoriai
     friend std::istream& operator>>(std::istream& is, Studentas& s);
     friend std::ostream& operator<<(std::ostream& os, const Studentas& s);
 
-    //geteriai
+    /// Geteriai, grąžina pažymius ir egzaminą
     inline vector<int> Pazymiai() const {return paz;}
     inline int Egzaminas() const {return egz;}
 
-    //seteriai
+    /// Seteriai, nustato pažymius ir egzaminą
     void setPazymiai(vector<int> p) {paz=p;}
     void setEgzaminas(int e) {egz=e;}
 
