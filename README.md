@@ -300,3 +300,19 @@ Abu operatoriai veikia su bet kokiu srautu (`cin`/`cout`, failas, `stringstream`
 <img width="342" height="20" alt="image" src="https://github.com/user-attachments/assets/4f26d3ff-3480-4691-a34c-5c41fcdeacd5" />
 
 `Zmogus` yra abstrakti, nes turi virtualų metodą `skaiciuotiVid() const = 0`. Todėl `Zmogus` tipo objekto sukurti negalima, o galima kurti tik objektus iš jos išvestinių klasių (`Studentas`).
+
+## v2.0:
+
+- **Doxygen dokumentacija** - sugeneruota HTML dokumentacija, aprašanti `Studentas` ir `Zmogus` klases.
+- **Catch2 unit testai** - realizuoti 4 testai `Studentas` klasei.
+
+| Testas | Tikrinama savybė 
+|---|---|
+| `Studento vidurkio skaičiavimas` | `skaiciuotiVid()` su {10, 8}, egz. 6 → 7.2 |
+| `Studento medianos skaičiavimas` | `skaiciuotiMed()` su {10, 2, 8}, egz. 4 → 5.6 |
+| `Tuščias pažymių vektorius` | Grąžina 0, kai nėra pažymių |
+| `Kopijavimo konstruktorius ir destruktorius` | `Studentas s2(s1)` nukopijuoja duomenis |
+
+### Unit testų rezultatai (Catch2)
+<img width="567" height="39" alt="image" src="https://github.com/user-attachments/assets/7771f42f-a9e3-495d-b94c-4f3f53fc0e36" />
+
