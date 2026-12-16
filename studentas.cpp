@@ -20,7 +20,9 @@ Studentas& Studentas::operator=(const Studentas& other){
     return *this;
 }
 //destruktorius
-Studentas::~Studentas(){}
+Studentas::~Studentas(){
+    vector<int>().swap(paz);
+}
 
 //Ivesties operatorius
 std::istream& operator>>(std::istream& is, Studentas& s){
