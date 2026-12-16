@@ -24,7 +24,7 @@ public:
     Studentas& operator=(const Studentas& other);
 
     //destruktorius
-    ~Studentas();
+    ~Studentas() override;
 
     //ivesties ir isvesties operatoriai
     friend std::istream& operator>>(std::istream& is, Studentas& s);
