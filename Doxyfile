@@ -1,0 +1,8 @@
+PROJECT_NAME     = "Studentu balu skaiciavimo programa"
+PROJECT_NUMBER   = v2.0
+INPUT            = zmogus.h studentas.h
+OUTPUT_DIRECTORY = doxygen
+EXTRACT_PRIVATE  = YES
+EXTRACT_STATIC   = YES
+GENERATE_HTML    = YES
+GENERATE_LATEX   = NO
