@@ -182,49 +182,6 @@ Testai atlikti su tais pačiais iš anksto sugeneruotais failais abiem konteiner
 
 **Apibendrinimas:** Geriausias pasirinkimas yra **3 strategija**, nes ji efektyviausiai tvarkosi su dideliais duomenų kiekiais abiejuose konteineriuose.
 
-## Programos įdiegimo ir paleidimo instrukcija
-
-### Programos kompiliavimas
-
-- Atsisiųsti projektą.
-- Atidaryti CMD terminalą projekto aplanke, kuriame yra CMakeLists.txt.
-- Įvesti šias komandas:
-
-`cmake -S . -B build -G "MinGW Makefiles"`
-
-`cmake --build build`
-
-### Programos paleidimas
-
-- Sukompiliavus programą, ją galima paleisti komanda:
-
-`build\Projektas.exe`
-
-### Naudojimosi instrukcija
-
-Paleidus programą, galima pasirinkti konteinerį: std::vector arba std::list.
-
-<img width="214" height="53" alt="image" src="https://github.com/user-attachments/assets/c6752ef7-a7cf-4dc9-943d-175b4bcceab3" />
-
-Pagrindiniame meniu pasirenkamas norimas veiksmas:
-- 1 – įvesti studentą rankiniu būdu.
-- 2 – sugeneruoti studento pažymius.
-- 3 – nuskaityti studentus iš failo.
-- 4 – išvesti rezultatus pagal vidurkį arba medianą.
-- 5 – sugeneruoti studentų duomenų failą.
-- 6 – suskirstyti studentus į vargšiukus ir galvočius.
-- 7 – baigti programą.
-
-<img width="203" height="109" alt="image" src="https://github.com/user-attachments/assets/b0ebdfb2-7c0a-4251-bb37-85b952f0ab32" />
-
-Pasirinkus studentų skirstymą, reikia nurodyti vieną iš trijų strategijų ir rikiavimo būdą.
-
-<img width="239" height="59" alt="image" src="https://github.com/user-attachments/assets/4b760fc2-e704-4beb-b011-b941e6db89aa" />
-
-<img width="193" height="64" alt="image" src="https://github.com/user-attachments/assets/20372944-c72d-43d4-859b-b51538931983" />
-
-Programa sukurs du rezultatų failus: vargsiukai_vector.txt ir galvociai_vector.txt arba atitinkamus failus su list pavadinimu.
-
 ## v1.1:
 
 - `struct studentas` pakeista į `class Studentas`;
@@ -316,3 +273,49 @@ Abu operatoriai veikia su bet kokiu srautu (`cin`/`cout`, failas, `stringstream`
 ### Unit testų rezultatai (Catch2)
 <img width="567" height="39" alt="image" src="https://github.com/user-attachments/assets/7771f42f-a9e3-495d-b94c-4f3f53fc0e36" />
 
+## Programos įdiegimo ir paleidimo instrukcija
+
+### Programos kompiliavimas
+
+- Atsisiųsti projektą.
+- Atidaryti CMD terminalą projekto aplanke, kuriame yra CMakeLists.txt.
+- Įvesti šias komandas:
+
+`cmake -S . -B build -G "MinGW Makefiles"`
+
+`cmake --build build`
+
+### Programos paleidimas
+
+- Sukompiliavus programą, ją galima paleisti komanda:
+
+`build\Projektas.exe`
+
+- Testams:
+
+`build\testai.exe`
+
+### Naudojimosi instrukcija
+
+Paleidus programą, galima pasirinkti konteinerį: std::vector arba std::list.
+
+<img width="214" height="53" alt="image" src="https://github.com/user-attachments/assets/c6752ef7-a7cf-4dc9-943d-175b4bcceab3" />
+
+Pagrindiniame meniu pasirenkamas norimas veiksmas:
+- 1 – įvesti studentą rankiniu būdu.
+- 2 – sugeneruoti studento pažymius.
+- 3 – nuskaityti studentus iš failo.
+- 4 – išvesti rezultatus pagal vidurkį arba medianą.
+- 5 – sugeneruoti studentų duomenų failą.
+- 6 – suskirstyti studentus į vargšiukus ir galvočius.
+- 7 – baigti programą.
+
+<img width="203" height="109" alt="image" src="https://github.com/user-attachments/assets/b0ebdfb2-7c0a-4251-bb37-85b952f0ab32" />
+
+Pasirinkus studentų skirstymą, reikia nurodyti vieną iš trijų strategijų ir rikiavimo būdą.
+
+<img width="239" height="59" alt="image" src="https://github.com/user-attachments/assets/4b760fc2-e704-4beb-b011-b941e6db89aa" />
+
+<img width="193" height="64" alt="image" src="https://github.com/user-attachments/assets/20372944-c72d-43d4-859b-b51538931983" />
+
+Programa sukurs du rezultatų failus: vargsiukai_vector.txt ir galvociai_vector.txt arba atitinkamus failus su list pavadinimu.
